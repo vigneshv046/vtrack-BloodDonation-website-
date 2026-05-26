@@ -1,12 +1,12 @@
 # 🩸 VTrack – Blood Donation Platform
 
-🔗 Live Demo: https://vtrack-046.web.app
+🔗 Live Demo: https://vtrack-046.web.app  
+  
+👨‍💼 LinkedIn: https://www.linkedin.com/in/vigneshwaranv46/
 
 VTrack is a modern blood donation web platform designed to connect blood donors with recipients quickly during emergencies. The platform provides an easy-to-use interface for donor registration, blood requests, and real-time data management.
 
 ---
-this is used to create a admin account
-ADMIN_SECRET_KEY = "vigneshwaran123"
 
 ## 🚀 Features
 
@@ -61,31 +61,42 @@ The admin dashboard includes:
 
 ---
 
+## 🔐 Admin Access
+
+```js
+ADMIN_SECRET_KEY = "vigneshwaran123"
+```
+
+---
+
 ## 📸 Screenshots
 
 ### 🏠 Home Page
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/63bf5526-c8c8-4348-8a1f-8747ddd52977" />
 
+---
 
 ### 👨‍💻 Admin Dashboard
-this is used to create a admin account
-ADMIN_SECRET_KEY = "vigneshwaran123"
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/a5ca3596-5ee9-4a46-ac0b-b7ee694f2e43" />
+
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/43cc24e6-c777-4175-b611-3eaaf5275bb1" />
+
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/3aaf07e5-0a8b-4db3-82c7-6ae044fb2b2f" />
 
-
+---
 
 ### 🩸 Blood Request Page
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/27b7bf34-2f03-4e13-a649-15fc1d691764" />
 
+---
+
 ### 📧 Contact Page
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/9ccb16c2-61e5-435b-a11e-b1cb93af9f63" />
 
+---
 
 ### ℹ️ About Page
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/c6807eb7-d734-44ba-8da3-7ae14c6c02b5" />
-
 
 ---
 
@@ -113,13 +124,13 @@ VTrack/
 ### Clone the repository
 
 ```bash
-git clone https://github.com/your-username/vtrack.git
+git clone https://github.com/vigneshv046/vtrack-BloodDonation-website-.git
 ```
 
 ### Open project folder
 
 ```bash
-cd vtrack
+cd vtrack-BloodDonation-website-
 ```
 
 ### Configure Firebase
@@ -166,6 +177,8 @@ Contributions are welcome.
 ### Vigneshwaran V
 
 Frontend Developer | UI/UX Enthusiast | Firebase Developer
+
+🔗 LinkedIn: https://www.linkedin.com/in/vigneshwaranv46/
 
 ---
 
