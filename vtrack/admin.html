@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+ <link rel="icon" href="vlogo.png" type="image/x-icon">
+<link rel="shortcut icon" href="vlogo.jpg" type="image/x-icon">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body{font-family:Poppins,sans-serif;} 
+    table input{background:transparent;border:none;pointer-events:none;}
+    
+    .alert {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      color: white;
+      font-weight: bold;
+      z-index: 9999;
+      animation: fadeOut 3s forwards;
+    }
+    .alert-success { background-color: #38a169; }
+    .alert-error { background-color: #e53e3e; }
+    @keyframes fadeOut {
+      0% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(50px); }
+    }
+     nav a {
+      position: relative;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background-color: #fff;
+      transition: width 0.3s;
+    }
+    nav a:hover::after {
+      width: 80%;
+    }
+    nav a:hover {
+      color: #fff;
+    }
+    #mobile-menu a {
+      transition: all 0.3s ease;
+      padding: 10px;
+      border-radius: 6px;
+      display: block;
+      border-left: 2px solid white;
+      padding-left: 12px;
+      opacity: 0;
+      animation: fade-in 0.4s ease forwards;
+    }
+    #mobile-menu.show a {
+      opacity: 1;
+    }
+    #mobile-menu a:hover {
+      background-color: #fee2e2;
+      transform: translateX(10px);
+      color: #b91c1c;
+    }
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-up {
+      animation: fade-up 0.8s ease-out both;
+    }
+    .delay-100 {
+      animation-delay: 0.1s;
+    }
+    .delay-200 {
+      animation-delay: 0.2s;
+    }
+  </style>
+</head>
+<body>
+ <!-- Navbar -->
+  <header class="bg-red-600 text-white shadow sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center ">
+        <img src="vlogo.jpg" alt="V" class="w-10 h-10 rounded-full animate-pulse">
+        <span class="text-2xl font-bold animate-fade-in">Track</span>
+      </div>
+      <nav class="hidden md:flex space-x-6 font-medium">
+        <a href="index.html" class=" hover:scale-105 transition-transform duration-300">Home</a>
+        <a href="bform.html" class="hover:scale-105 transition-transform duration-300">Donate & Request</a>
+        <a href="login.html" class="hover:scale-105 transition-transform duration-300">Volunteer</a>
+        <a href="about.html" class=" hover:scale-105 transition-transform duration-300">AboutUS</a>
+        <a href="contact.html" class="hover:scale-105 transition-transform duration-300">ContactUS</a>
+        <a href="admin-auth.html" class="font-extrabold hover:scale-105 transition-transform duration-300">Admin</a>
+      </nav>
+      <button id="menu-toggle" class="md:hidden text-2xl">
+        <i class="fas fa-bars" id="menu-icon"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden absolute top-full right-0 bg-red-600 p-4  space-y-2 rounded-bl-xl shadow-xl text-white w-44">
+      <a href="index.html" class="block">Home</a>
+      <a href="bform.html" class="block">Donate & Request</a>
+      <a href="login.html" class="block">Volunteer</a>
+      <a href="about.html" class="block">AboutUs</a>
+      <a href="contact.html" class="block">ContactUs</a>
+      <a href="admin-auth.html" class="block">Admin</a>
+
+    </div>
+  </header>
+
+
+  <div id="alertBox"></div>
+
+  <!-- Toggle buttons -->
+  <div class="flex justify-center gap-4 mb-6 mt-4">
+    <button id="btnForm" class="bg-red-600 text-white px-4 py-2 rounded">Form Records</button>
+    <button id="btnAdmins" class="bg-gray-600 text-white px-4 py-2 rounded">Admin Details</button>
+    <button id="btnMail" class="bg-blue-600 text-white px-4 py-2 rounded">emails received</button>
+  </div>
+
+  <!-- Filters (only shown for form records) -->
+  <div id="filters" class="flex flex-wrap gap-4 justify-center mb-4">
+    <label for="filterPurpose">Purpose :</label>
+    <select id="filterPurpose" class="border px-3 py-1 rounded" onchange="applyFilters()">
+      <option value="">All</option>
+      <option value="Donate Blood">Donors</option>
+      <option value="Request Blood">Requests</option>
+    </select>
+    <input id="filterName" placeholder="Search by name" class="border px-3 py-1 rounded" oninput="applyFilters()" />
+    <input id="filterLocation" placeholder="Search by location" class="border px-3 py-1 rounded" oninput="applyFilters()" />
+    <select id="filterBloodGroup" class="border px-3 py-1 rounded" onchange="applyFilters()">
+      <option value="">All Blood Groups</option>
+      <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+      <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+    </select>
+    <select id="sortOrder" class="border px-3 py-1 rounded" onchange="applyFilters()">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+    </select>
+  </div>
+
+  <!-- Data table -->
+  <div class="overflow-x-auto flex justify-center">
+    <table class="min-w-full bg-white rounded shadow text-center">
+      <thead class="bg-gray-200 text-gray-600">
+        <tr id="tableHeaders"></tr>
+      </thead>
+      <tbody id="dataBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Pagination Controls -->
+  <div id="paginationControls" class="flex justify-center mt-4 space-x-2"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuIcon = document.getElementById("menu-icon");
+
+    menuToggle.addEventListener("click", (e) => {
+      mobileMenu.classList.toggle("hidden");
+      mobileMenu.classList.toggle("show");
+      menuIcon.classList.toggle("fa-bars");
+      menuIcon.classList.toggle("fa-times");
+      e.stopPropagation();
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        if (!mobileMenu.classList.contains("hidden")) {
+          mobileMenu.classList.add("hidden");
+          mobileMenu.classList.remove("show");
+          menuIcon.classList.add("fa-bars");
+          menuIcon.classList.remove("fa-times");
+        }
+      }
+    });
+
+     
+  const firebaseConfig = {
+  apiKey: "AIzaSyCq2Gp3OgOP8p63bhjeo8Uomh51WoUDa0w",
+  authDomain: "vtrack-046.firebaseapp.com",
+  projectId: "vtrack-046",
+  storageBucket: "vtrack-046.firebasestorage.app",
+  messagingSenderId: "63700293959",
+  appId: "1:63700293959:web:5996c95c3fcd0220651462",
+  measurementId: "G-KRKWGHBP01"
+};
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  function showAlert(message, type) {
+    const alertBox = document.getElementById('alertBox');
+    const div = document.createElement('div');
+    div.className = `alert alert-${type}`;
+    div.textContent = message;
+    alertBox.appendChild(div);
+    setTimeout(() => div.remove(), 3000);
+  }
+
+  let fullData = {};
+  let currentType = "donorsRequests";
+  let currentPage = 1;
+  let rowsPerPage = window.innerWidth < 768 ? 5 : 10;
+
+  const headersRow = document.getElementById("tableHeaders");
+  const body = document.getElementById("dataBody");
+  const pagination = document.getElementById("paginationControls");
+
+  window.addEventListener("resize", () => {
+    rowsPerPage = window.innerWidth < 768 ? 5 : 10;
+    currentType === "donorsRequests" ? applyFilters() : renderAdminTable(Object.entries(fullData));
+  });
+
+  function loadFormRecords() {
+    currentType = "donorsRequests";
+    document.getElementById("filters").style.display = "";
+    headersRow.innerHTML = `<th class="p-2">Purpose</th><th class="p-2">Name</th><th class="p-2">Age</th><th class="p-2">Gender</th>
+      <th class="p-2">Mobile</th><th class="p-2">Blood Group</th><th class="p-2">Location</th>
+      <th class="p-2">Date</th><th class="p-2">Time</th><th class="p-2">Actions</th>`;
+    fullData = {};
+    db.ref("/donors").once("value", snap => {
+      fullData = { ...fullData, ...mapEntries(snap.val(), "Donate Blood") };
+      db.ref("/requests").once("value", snap2 => {
+        fullData = { ...fullData, ...mapEntries(snap2.val(), "Request Blood") };
+        currentPage = 1;
+        applyFilters();
+      });
+    });
+  }
+
+  function loadAdmins() {
+    currentType = "admins";
+    document.getElementById("filters").style.display = "none";
+    headersRow.innerHTML = `<th class="p-2">Email</th><th class="p-2">Password</th><th class="p-2">Actions</th>`;
+    db.ref("/admins").once("value", snap => {
+      fullData = snap.val() || {};
+      currentPage = 1;
+      renderAdminTable(Object.entries(fullData));
+    });
+  }
+
+  function mapEntries(dataObj, purpose) {
+    if (!dataObj) return {};
+    return Object.fromEntries(Object.entries(dataObj).map(([k,v]) => [k, { purpose, ...v }]));
+  }
+
+  function applyFilters() {
+    const purpose = document.getElementById("filterPurpose").value;
+    const name = document.getElementById("filterName").value.toLowerCase();
+    const location = document.getElementById("filterLocation").value.toLowerCase();
+    const bloodGroup = document.getElementById("filterBloodGroup").value;
+    const sortOrder = document.getElementById("sortOrder").value;
+
+    let entries = Object.entries(fullData).filter(([_, v]) => {
+      return (!purpose || v.purpose === purpose)
+        && v.name?.toLowerCase().includes(name)
+        && `${v.city||''} ${v.state||''} ${v.country||''}`.toLowerCase().includes(location)
+        && (!bloodGroup || v.bloodgroup === bloodGroup);
+    });
+
+    entries.sort((a, b) => {
+      const d1 = new Date(`${a[1].date} ${a[1].time}`);
+      const d2 = new Date(`${b[1].date} ${b[1].time}`);
+      return sortOrder === "newest" ? d2 - d1 : d1 - d2;
+    });
+
+    const start = (currentPage - 1) * rowsPerPage;
+    const paginated = entries.slice(start, start + rowsPerPage);
+    renderFormTable(paginated);
+    renderPagination(entries.length);
+  }
+
+  function renderFormTable(entries) {
+    body.innerHTML = entries.length ? "" : `<tr><td colspan='10' class='text-center p-4'>No records found</td></tr>`;
+    entries.forEach(([key, v]) => {
+      const path = v.purpose === "Donate Blood" ? "donors" : "requests";
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td class="p-2">${v.purpose}</td>
+        <td contenteditable class="p-2" data-k="${key}" data-p="${path}" data-f="name">${v.name}</td>
+        <td contenteditable class="p-2" data-k="${key}" data-p="${path}" data-f="age">${v.age}</td>
+        <td contenteditable class="p-2" data-k="${key}" data-p="${path}" data-f="gender">${v.gender}</td>
+        <td contenteditable class="p-2" data-k="${key}" data-p="${path}" data-f="mobile">${v.mobile}</td>
+        <td contenteditable class="p-2" data-k="${key}" data-p="${path}" data-f="bloodgroup">${v.bloodgroup}</td>
+        <td contenteditable class="p-2" data-k="${key}" data-p="${path}" data-f="location">${v.city}, ${v.state}, ${v.country}</td>
+        <td contenteditable class="p-2" data-k="${key}" data-p="${path}" data-f="date">${v.date}</td>
+        <td contenteditable class="p-2" data-k="${key}" data-p="${path}" data-f="time">${v.time}</td>
+        <td class="p-2">
+          <button onclick="saveEdit(this)" class="bg-green-500 text-white px-2 py-1 rounded">Save</button>
+          <button onclick="deleteEntry('${path}', '${key}', this)" class="bg-red-500 text-white px-2 py-1 rounded">Delete</button>
+        </td>`;
+      body.appendChild(row);
+    });
+  }
+
+  function renderAdminTable(entries) {
+    const start = (currentPage - 1) * rowsPerPage;
+    const paginated = entries.slice(start, start + rowsPerPage);
+    body.innerHTML = paginated.length ? "" : `<tr><td colspan='4' class='text-center p-4'>No admin records</td></tr>`;
+    paginated.forEach(([key, v]) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td contenteditable class="p-2" data-k="${key}" data-p="admins" data-f="email">${v.email ?? ''}</td>
+        <td contenteditable class="p-2" data-k="${key}" data-p="admins" data-f="password">${v.password ?? ''}</td>
+       
+        <td class="p-2 flex  justify-center">
+          <button onclick="saveEdit(this)" class="bg-green-500 text-white px-2 py-1  rounded">Save</button>
+          <button onclick="deleteEntry('admins', '${key}', this)" class="bg-red-500 text-white px-2 py-1 rounded">Delete</button>
+        </td>`;
+      body.appendChild(row);
+    });
+    renderPagination(entries.length);
+  }
+
+  function renderPagination(total) {
+    const totalPages = Math.ceil(total / rowsPerPage);
+    pagination.innerHTML = "";
+    for (let i = 1; i <= totalPages; i++) {
+      const btn = document.createElement("button");
+      btn.textContent = i;
+      btn.className = `px-3 py-1 rounded ${i === currentPage ? 'bg-blue-500 text-white' : 'bg-gray-200'}`;
+      btn.onclick = () => { currentPage = i; currentType === "donorsRequests" ? applyFilters() : renderAdminTable(Object.entries(fullData)); };
+      pagination.appendChild(btn);
+    }
+  }
+
+  function saveEdit(btn) {
+    const row = btn.closest("tr");
+    const fields = row.querySelectorAll("[contenteditable]");
+    const key = fields[0].dataset.k;
+    const path = fields[0].dataset.p;
+    const updates = {};
+    fields.forEach(cell => {
+      const field = cell.dataset.f;
+      if (field === "location") {
+        const parts = cell.textContent.trim().split(",");
+        updates["city"] = parts[0]?.trim() || "";
+        updates["state"] = parts[1]?.trim() || "";
+        updates["country"] = parts[2]?.trim() || "";
+      } else {
+        updates[field] = cell.textContent.trim();
+      }
+    });
+    db.ref(`/${path}/${key}`).update(updates).then(() => showAlert("Updated", "success"));
+  }
+
+  function deleteEntry(path, key, btn) {
+    if (confirm("Delete this record?")) {
+      db.ref(`/${path}/${key}`).remove().then(() => {
+        btn.closest("tr").remove();
+        showAlert("Deleted", "success");
+      });
+    }
+  }
+
+  document.getElementById("btnForm").onclick = loadFormRecords;
+  document.getElementById("btnAdmins").onclick = loadAdmins;
+  window.onload = loadFormRecords;
+
+  function loadMails() {
+  currentType = "mails";
+  document.getElementById("filters").style.display = "none";
+  headersRow.innerHTML = `<th class="p-2">Name</th><th class="p-2">Email</th><th class="p-2">Mobile</th><th class="p-2">Subject</th><th class="p-2">Message</th><th class="p-2">Timestamp</th><th class="p-2">Actions</th>`;
+
+  db.ref("/mail").once("value", snap => {
+    fullData = snap.val() || {};
+    currentPage = 1;
+    renderMailTable(Object.entries(fullData));
+  });
+}
+
+function renderMailTable(entries) {
+  const start = (currentPage - 1) * rowsPerPage;
+  const paginated = entries.slice(start, start + rowsPerPage);
+  body.innerHTML = paginated.length ? "" : `<tr><td colspan='7' class='text-center p-4'>No mail queries found</td></tr>`;
+
+  paginated.forEach(([key, v]) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td contenteditable class="p-2" data-k="${key}" data-p="mail" data-f="name">${v.name}</td>
+      <td contenteditable class="p-2" data-k="${key}" data-p="mail" data-f="email">${v.email}</td>
+      <td contenteditable class="p-2" data-k="${key}" data-p="mail" data-f="mobile">${v.mobile}</td>
+      <td contenteditable class="p-2" data-k="${key}" data-p="mail" data-f="subject">${v.subject}</td>
+      <td contenteditable class="p-2 max-w-xs overflow-auto text-left" data-k="${key}" data-p="mail" data-f="message">${v.message}</td>
+      <td class="p-2 text-sm">${new Date(v.timestamp).toLocaleString()}</td>
+      <td class="p-2">
+        <button onclick="saveEdit(this)" class="bg-green-500 text-white px-2 py-1 rounded">Save</button>
+        <button onclick="deleteEntry('mail', '${key}', this)" class="bg-red-500 text-white px-2 py-1 rounded">Delete</button>
+      </td>`;
+    body.appendChild(row);
+  });
+
+  renderPagination(entries.length);
+}
+
+document.getElementById("btnMail").onclick = loadMails;
+
+
+</script>
+
+</body>
+</html>

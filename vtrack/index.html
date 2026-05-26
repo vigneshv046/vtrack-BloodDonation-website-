@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VTrack Home</title>
+ <link rel="icon" href="vlogo.png" type="image/x-icon">
+<link rel="shortcut icon" href="vlogo.jpg" type="image/x-icon">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #f8fafc, #fef2f2);
+      color: #333;
+    }
+    nav a {
+      position: relative;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background-color: #fff;
+      transition: width 0.3s;
+    }
+    nav a:hover::after {
+      width: 80%;
+    }
+    nav a:hover {
+      color: #fff;
+    }
+    #mobile-menu a {
+      transition: all 0.3s ease;
+      padding: 10px;
+      border-radius: 6px;
+      display: block;
+      border-left: 2px solid white;
+      padding-left: 12px;
+      opacity: 0;
+      animation: fade-in 0.4s ease forwards;
+    }
+    #mobile-menu.show a {
+      opacity: 1;
+    }
+    #mobile-menu a:hover {
+      background-color: #fee2e2;
+      transform: translateX(10px);
+      color: #b91c1c;
+    }
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-up {
+      animation: fade-up 0.8s ease-out both;
+    }
+    .delay-100 {
+      animation-delay: 0.1s;
+    }
+    .delay-200 {
+      animation-delay: 0.2s;
+    }
+    /* navbar end */
+    .moving-text {
+      display: inline-block;
+      font-size: 16px;
+      animation: moveLetters 0.7s infinite;
+      color: #b91c1c;
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+
+    @keyframes moveLetters {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(20px); }
+      100% { transform: translateX(0); }
+    }
+
+   
+
+    .design {
+      color: #facc15;
+      font-weight: bold;
+    }
+
+    .testimonial-wrapper {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+    }
+
+    .testimonial-slide {
+      background-color: #fff5f5;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      transition: all 0.8s ease;
+      position: absolute;
+      width: 100%;
+      top: 0;
+      left: 0;
+    }
+
+    .testimonial-slide.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      position: relative;
+      z-index: 1;
+    }
+
+    tbody tr:hover {
+      background-color: #e0f2fe;
+      transition: 0.3s ease;
+    }
+
+    .floating-btn {
+    position: fixed;
+    bottom: 4rem; /* higher than footer */
+    right: 1rem;
+    background-color: #dc2626; /* Tailwind red-600 */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+    text-decoration: none;
+    z-index: 1000;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+      animation: pulse 2s infinite;
+
+  }
+
+  .floating-btn:hover {
+    transform: scale(1.05);
+    background-color: #b91c1c; /* Tailwind red-700 */
+  }
+
+  @media (max-width: 640px) {
+    .floating-btn {
+      bottom: 5rem;
+      right: 1rem;
+      padding: 8px 16px;
+      font-size: 14px;
+    }
+  }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+  
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="bg-red-600 text-white shadow sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center ">
+        <img src="vlogo.jpg" alt="V" class="w-10 h-10 rounded-full animate-pulse">
+        <span class="text-2xl font-bold animate-fade-in">Track</span>
+      </div>
+      <nav class="hidden md:flex space-x-6 font-medium">
+        <a href="index.html" class="font-extrabold hover:scale-105 transition-transform duration-300">Home</a>
+        <a href="bform.html" class="hover:scale-105 transition-transform duration-300">Donate & Request</a>
+        <a href="login.html" class="hover:scale-105 transition-transform duration-300">Volunteer</a>
+        <a href="about.html" class=" hover:scale-105 transition-transform duration-300">AboutUS</a>
+        <a href="contact.html" class="hover:scale-105 transition-transform duration-300">ContactUS</a>
+        <a href="admin-auth.html" class="hover:scale-105 transition-transform duration-300">Admin</a>
+      </nav>
+      <button id="menu-toggle" class="md:hidden text-2xl">
+        <i class="fas fa-bars" id="menu-icon"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden absolute top-full right-0 bg-red-600 p-4  space-y-2 rounded-bl-xl shadow-xl text-white w-44">
+      <a href="index.html" class="block">Home</a>
+      <a href="bform.html" class="block">Donate & Request</a>
+      <a href="login.html" class="block">Volunteer</a>
+      <a href="about.html" class="block">AboutUs</a>
+      <a href="contact.html" class="block">ContactUs</a>
+      <a href="admin-auth.html" class="block">Admin</a>
+
+    </div>
+  </header>
+
+  
+
+ <!-- Right-Aligned Rotating Message -->
+<div class="flex justify-end pr-6 py-3 ">
+  <p id="headline" class="text-sm md:text-base text-red-700 font-semibold transform transition duration-700 ease-in-out">
+    WELCOME TO VTRACK 😊
+  </p>
+</div>
+
+
+
+
+  <!-- Total Units Donated -->
+  <div class="px-6 mb-6">
+    <h2 class="text-2xl font-bold text-red-700 flex items-center">
+      <i class="fas fa-tint mr-2"></i>Total Units Donated
+    </h2>
+    <p class="text-4xl font-extrabold text-gray-800 mt-2">
+      <span id="donation-counter">0</span>+
+    </p>
+  </div>
+
+  <!-- Testimonial Section -->
+  <section class="relative max-w-3xl mx-auto mt-6 mb-10 bg-white shadow-xl rounded-lg p-6 border border-gray-200">
+    <h2 class="text-2xl font-bold text-red-600 text-center mb-4 border-b-4 border-red-300 inline-block pb-1 tracking-wide">
+      <i class="fas fa-users mr-2"></i>What Donors Say
+    </h2>
+    <div id="testimonial-container" class="testimonial-wrapper overflow-hidden px-2">
+      <div class="testimonial-slide active text-center">
+        <p class="text-gray-700 italic text-base md:text-lg">“Donating blood was one of the most fulfilling things I’ve ever done...”</p>
+        <p class="text-red-600 font-semibold mt-3">— Priya, Chennai</p>
+      </div>
+      <div class="testimonial-slide text-center">
+        <p class="text-gray-700 italic text-base md:text-lg">“I donate every 3 months. It gives me a purpose...”</p>
+        <p class="text-red-600 font-semibold mt-3">— Arjun, Coimbatore</p>
+      </div>
+      <div class="testimonial-slide text-center">
+        <p class="text-gray-700 italic text-base md:text-lg">“I received blood during surgery. I’m forever grateful...”</p>
+        <p class="text-red-600 font-semibold mt-3">— Rekha, Madurai</p>
+      </div>
+      <div class="testimonial-slide text-center">
+        <p class="text-gray-700 italic text-base md:text-lg">“Even one drop can save someone’s life...”</p>
+        <p class="text-red-600 font-semibold mt-3">— Sanjay, Kanchipuram</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awareness Video -->
+  <hr />
+  <h2 class="text-red-600 px-6 pt-4 font-bold text-xl"><i class="fas fa-video mr-2"></i>AWARENESS VIDEO:</h2>
+  <div class="flex justify-center p-4">
+    <iframe width="100%" height="315" class="max-w-3xl"
+      src="https://www.youtube.com/embed/0jDdmLpwrFk?si=3ogVIahFV1WejV6B"
+      title="YouTube video player" frameborder="0"
+      allow="autoplay; encrypted-media" allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- Moving Text -->
+  <p class="px-4 py-2 text-sm md:text-base">
+    <span class="moving-text">
+      TO DONATE OR REQUEST BLOOD PLEASE CLICK THE <b>"FORM"</b> OPTION IN NAVIGATION HEADING OR
+      <a href="btype.html"><b>CLICK HERE.</b></a>
+    </span>
+  </p>
+
+  <!-- Benefits Section -->
+  <div class="bg-red-50 px-6 pb-4">
+    <h2 class="text-xl font-semibold text-red-600"><i class="fas fa-heartbeat mr-2"></i>Benefits of Blood Donation:</h2>
+    <ul class="list-disc pl-6 mt-2 text-sm md:text-base">
+      <li>Reduce stress</li>
+      <li>Improve your emotional well-being</li>
+      <li>Benefit your physical health</li>
+      <li>Help get rid of negative feelings</li>
+      <li>Provide a sense of belonging and reduce isolation</li>
+    </ul>
+    <p class="mt-2 text-sm md:text-base">Research has found further evidence of the health benefits that come specifically from donating blood.</p>
+  </div>
+
+  <!-- Why Donate Section -->
+  <div class="bg-gray-100 px-6 pb-4 text-sm md:text-base">
+    <h1 class="text-lg font-bold"><i class="fas fa-tint mr-2"></i>WHY DONATE BLOOD</h1>
+    <p>You are not useless, know your worth by donating blood.</p>
+    <h2 class="text-md font-semibold pt-2">Why do we need you to give blood?</h2>
+    <ul class="list-disc pl-6 mt-1">
+      <li>At least 400 donors to meet the present demand</li>
+      <li>Around 1350 donors a year to replace those who can no longer donate</li>
+      <li>3000 new donors with priority blood types such as O negative every year</li>
+      <li>More young people to start giving blood for future needs</li>
+    </ul>
+  </div>
+
+  <!-- Warning Text -->
+  <p class="px-6 pb-4 text-sm md:text-base">
+    <span class="moving-text">
+      Warning: Do not pay money for blood to the blood donor. If anyone seeks money, contact the website or call nearby team members.
+    </span>
+  </p>
+
+  <!-- Contact -->
+<div class="px-6 pb-6">
+  <h2 class="text-xl font-semibold mb-4 text-red-700 flex items-center">
+    <i class="fas fa-phone-alt mr-2 text-blue-600"></i>CONTACT US:
+  </h2>
+  <div class="overflow-x-auto mx-auto max-w-2xl">
+    <table class="min-w-full bg-white border border-gray-300 shadow-lg rounded-xl overflow-hidden">
+      <thead class="bg-gradient-to-r from-red-400 to-red-600 text-white text-sm md:text-base">
+        <tr>
+          <th class="px-6 py-3 text-left tracking-wider"><i class="fas fa-city mr-1"></i>City</th>
+          <th class="px-6 py-3 text-left tracking-wider"><i class="fas fa-phone-alt mr-1"></i>Contact Number</th>
+        </tr>
+      </thead>
+      <tbody class="text-blue-800 divide-y divide-gray-200">
+        <tr class="hover:bg-red-50 transition duration-300 ease-in-out">
+          <td class="px-6 py-3 font-medium">Chennai</td>
+          <td class="px-6 py-3">123456789</td>
+        </tr>
+        <tr class="hover:bg-red-50 transition duration-300 ease-in-out">
+          <td class="px-6 py-3 font-medium">Coimbatore</td>
+          <td class="px-6 py-3">987654321</td>
+        </tr>
+        <tr class="hover:bg-red-50 transition duration-300 ease-in-out">
+          <td class="px-6 py-3 font-medium">Kanchipuram</td>
+          <td class="px-6 py-3">123789456</td>
+        </tr>
+        <tr class="hover:bg-red-50 transition duration-300 ease-in-out">
+          <td class="px-6 py-3 font-medium">Madurai</td>
+          <td class="px-6 py-3">987123654</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer class="bg-gradient-to-r from-red-700 via-red-800 to-red-900 text-white mt-6 shadow-inner">
+  
+  <!-- Desktop Only Footer Content -->
+  <div class="hidden md:block">
+    <div class="max-w-6xl mx-auto px-4 py-4 grid grid-cols-3 gap-4 text-sm">
+      
+      <!-- Brand -->
+      <div class="space-y-1">
+        <h1 class="text-xl font-bold text-yellow-300">VTrack</h1>
+        <p class="text-red-100 text-xs">Your trusted blood donation companion. Save lives, one drop at a time.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h2 class="font-semibold text-base mb-2 text-white">Quick Links</h2>
+        <ul class="space-y-1 text-sm">
+          <li><a href="index.html" class="hover:text-yellow-300">Home</a></li>
+          <li><a href="bform.html" class="hover:text-yellow-300">Donate / Request</a></li>
+          <li><a href="about.html" class="hover:text-yellow-300">About Us</a></li>
+          <li><a href="contact.html" class="hover:text-yellow-300">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Social & Contact -->
+      <div class="space-y-1">
+        <h2 class="font-semibold text-base text-white">Follow Us</h2>
+        <div class="flex space-x-3 text-lg">
+          <a href="#" class="hover:text-blue-300"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-pink-400"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-cyan-400"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-red-400"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p class="text-xs text-red-200 mt-1">vtrack.blooddonate@gmail.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright: Always visible -->
+  <div class="text-center text-xs text-red-200 border-t border-red-600 py-2 px-4">
+    &copy; 2024 <span class="text-yellow-200 font-semibold">VTrack</span>. Designed by <span class="text-yellow-200 font-semibold">V Vigneshwaran</span>.
+  </div>
+</footer>
+
+
+
+
+
+
+  <!-- Floating Button -->
+ <a href="btype.html" id="donateBtn" class="floating-btn">
+  ❤️ Donate Now
+</a>
+
+
+  <!-- JavaScript -->
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuIcon = document.getElementById("menu-icon");
+
+    menuToggle.addEventListener("click", (e) => {
+      mobileMenu.classList.toggle("hidden");
+      mobileMenu.classList.toggle("show");
+      menuIcon.classList.toggle("fa-bars");
+      menuIcon.classList.toggle("fa-times");
+      e.stopPropagation();
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        if (!mobileMenu.classList.contains("hidden")) {
+          mobileMenu.classList.add("hidden");
+          mobileMenu.classList.remove("show");
+          menuIcon.classList.add("fa-bars");
+          menuIcon.classList.remove("fa-times");
+        }
+      }
+    });
+   
+    
+// navbar end
+    const slides = document.querySelectorAll(".testimonial-slide");
+    let current = 0;
+
+    function showNextTestimonial() {
+      slides[current].classList.remove("active");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("active");
+    }
+
+    slides[current].classList.add("active");
+    setInterval(showNextTestimonial, 5000);
+
+    const counter = document.getElementById("donation-counter");
+    let count = 0;
+    const target = 5632;
+    const speed = 20;
+
+    function animateCounter() {
+      const step = Math.ceil(target / 100);
+      if (count < target) {
+        count += step;
+        if (count > target) count = target;
+        counter.textContent = count;
+        setTimeout(animateCounter, speed);
+      }
+    }
+    animateCounter();
+
+    const messages = [
+    "WELCOME TO BLOOD TRACK 😊",
+    "EVERY DROP COUNTS 💧",
+    "DONATE BLOOD, SAVE LIVES ❤️",
+    "BE A HERO – DONATE BLOOD 💪",
+    "YOUR BLOOD CAN GIVE LIFE 🩸"
+  ];
+
+  const headline = document.getElementById("headline");
+  let index = 0;
+
+  function rotateHeadline() {
+    // Animate out: fade, move up, shrink
+    headline.style.opacity = "0";
+    headline.style.transform = "translateY(-10px) scale(0.95)";
+    
+    setTimeout(() => {
+      index = (index + 1) % messages.length;
+      headline.textContent = messages[index];
+
+      // Animate in: fade in, slide down, scale up
+      headline.style.transform = "translateY(10px) scale(1.05)";
+      headline.style.opacity = "0";
+
+      setTimeout(() => {
+        headline.style.transform = "translateY(0) scale(1)";
+        headline.style.opacity = "1";
+      }, 100);
+    }, 500);
+  }
+
+  setInterval(rotateHeadline, 4000);
+
+  const donateBtn = document.getElementById('donateBtn');
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const windowHeight = window.innerHeight;
+    const bodyHeight = document.body.offsetHeight;
+
+    const atBottom = scrollY + windowHeight >= bodyHeight - 80;
+
+    // Hide on small screens if near bottom
+    if (window.innerWidth <= 640 && atBottom) {
+      donateBtn.style.opacity = '0';
+      donateBtn.style.pointerEvents = 'none';
+    } else {
+      donateBtn.style.opacity = '1';
+      donateBtn.style.pointerEvents = 'auto';
+    }
+  });
+  </script>
+</body>
+</html>

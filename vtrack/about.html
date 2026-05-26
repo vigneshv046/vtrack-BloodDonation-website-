@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VTrack -AboutUS</title>
+  <link rel="icon" href="vlogo.png" type="image/x-icon">
+<link rel="shortcut icon" href="vlogo.jpg" type="image/x-icon">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+
+   nav a {
+      position: relative;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background-color: #fff;
+      transition: width 0.3s;
+    }
+    nav a:hover::after {
+      width: 80%;
+    }
+    nav a:hover {
+      color: #fff;
+    }
+    #mobile-menu a {
+      transition: all 0.3s ease;
+      padding: 10px;
+      border-radius: 6px;
+      display: block;
+      border-left: 2px solid white;
+      padding-left: 12px;
+      opacity: 0;
+      animation: fade-in 0.4s ease forwards;
+    }
+    #mobile-menu.show a {
+      opacity: 1;
+    }
+    #mobile-menu a:hover {
+      background-color: #fee2e2;
+      transform: translateX(10px);
+      color: #b91c1c;
+    }
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-up {
+      animation: fade-up 0.8s ease-out both;
+    }
+    .delay-100 {
+      animation-delay: 0.1s;
+    }
+    .delay-200 {
+      animation-delay: 0.2s;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      background: linear-gradient(to right, #dc2626, #f87171);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: title-fade-in 1s ease-out forwards;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 3px;
+      width: 80px;
+      background-color: #dc2626;
+      box-shadow: 0 0 8px #f87171;
+      border-radius: 10px;
+      opacity: 0;
+      animation: underline-grow 1.2s ease-out forwards 0.4s;
+    }
+
+    @keyframes title-fade-in {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes underline-grow {
+      from { width: 0; opacity: 0; }
+      to { width: 80px; opacity: 1; }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      animation: fade-up 0.8s ease-out both;
+    }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-600 { animation-delay: 0.6s; }
+    .delay-800 { animation-delay: 0.8s; }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-red-600 text-white shadow sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center ">
+        <img src="vlogo.jpg" alt="V" class="w-10 h-10 rounded-full animate-pulse">
+        <span class="text-2xl font-bold animate-fade-in">Track</span>
+      </div>
+      <nav class="hidden md:flex space-x-6 font-medium">
+        <a href="index.html" class=" hover:scale-105 transition-transform duration-300">Home</a>
+        <a href="bform.html" class="hover:scale-105 transition-transform duration-300">Donate & Request</a>
+        <a href="login.html" class="hover:scale-105 transition-transform duration-300">Volunteer</a>
+        <a href="about.html" class="font-extrabold hover:scale-105 transition-transform duration-300">AboutUS</a>
+        <a href="contact.html" class="hover:scale-105 transition-transform duration-300">ContactUS</a>
+        <a href="admin-auth.html" class="hover:scale-105 transition-transform duration-300">Admin</a>
+      </nav>
+      <button id="menu-toggle" class="md:hidden text-2xl">
+        <i class="fas fa-bars" id="menu-icon"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden absolute top-full right-0 bg-red-600 p-4  space-y-2 rounded-bl-xl shadow-xl text-white w-44">
+      <a href="index.html" class="block">Home</a>
+      <a href="bform.html" class="block">Donate & Request</a>
+      <a href="login.html" class="block">Volunteer</a>
+      <a href="about.html" class="block">AboutUs</a>
+      <a href="contact.html" class="block">ContactUs</a>
+      <a href="admin-auth.html" class="block">Admin</a>
+
+    </div>
+  </header>
+
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-red-300 to-red-500 text-white py-20 text-center px-6">
+    <h1 class="text-5xl font-bold mb-4 animate-fade-up">About VTrack</h1>
+    <p class="text-lg max-w-2xl mx-auto animate-fade-up delay-100">Every drop counts. VTrack connects donors to recipients with modern tech, compassion & speed.</p>
+  </section>
+
+  <!-- Our Journey -->
+  <section class="py-16 bg-white px-6">
+    <h2 class="section-title text-2xl text-red-600 font-extrabold">Our Journey</h2>
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+      <img src="./assets/journy.jpg" alt="Journey" class="rounded-xl shadow-lg animate-fade-up w-80">
+      <div class="animate-fade-up delay-100">
+        <p class="text-gray-700 leading-loose">VTrack began as a college project aimed at streamlining blood requests. It grew into a nationwide movement, helping thousands with real-time donor-recipient matching, 24/7 access, and a powerful backend powered by Firebase and volunteers who care deeply.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="py-16 bg-gray-100 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+      <div class="text-center animate-fade-up">
+        <img src="./assets/mission.jpg" class="mx-auto mb-4 rounded-lg shadow-md" />
+        <h3 class="text-2xl font-semibold text-red-600 mb-2">Our Mission</h3>
+        <p class="text-gray-700">Empowering everyone to become a hero by making blood donation simple and impactful.</p>
+      </div>
+      <div class="text-center animate-fade-up delay-200">
+        <img src="./assets/vision.jpg" class="mx-auto mb-4 rounded-lg shadow-md" />
+        <h3 class="text-2xl font-semibold text-red-600 mb-2">Our Vision</h3>
+        <p class="text-gray-700">A nation where no life is lost due to unavailability of blood – through tech and teamwork.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section class="bg-white py-16 px-6">
+    <h2 class="section-title">Technology Behind VTrack</h2>
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6 text-center">
+      <div class="bg-gray-100 p-6 rounded-lg shadow animate-fade-up">
+        <i class="fas fa-database text-3xl text-red-600 mb-4"></i>
+        <h4 class="text-xl font-semibold mb-2">Firebase DB</h4>
+        <p class="text-gray-600 text-sm">Real-time data storage for requests and donors.</p>
+      </div>
+      <div class="bg-gray-100 p-6 rounded-lg shadow animate-fade-up delay-100">
+        <i class="fas fa-code text-3xl text-red-600 mb-4"></i>
+        <h4 class="text-xl font-semibold mb-2">Tailwind + JS</h4>
+        <p class="text-gray-600 text-sm">Modern UI with smooth animations and responsive design.</p>
+      </div>
+      <div class="bg-gray-100 p-6 rounded-lg shadow animate-fade-up delay-200">
+        <i class="fas fa-lock text-3xl text-red-600 mb-4"></i>
+        <h4 class="text-xl font-semibold mb-2">Secure Auth</h4>
+        <p class="text-gray-600 text-sm">Volunteer and Admin login with Firebase Authentication.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-16 bg-white">
+    <h2 class="section-title">Milestones</h2>
+    <div class="max-w-4xl mx-auto space-y-10 relative border-l-4 border-red-600 pl-6">
+      <div class="animate-fade-up">
+        <h4 class="font-bold text-lg text-red-600">2022</h4>
+        <p>VTrack idea launched at Hackathon with overwhelming support.</p>
+      </div>
+      <div class="animate-fade-up delay-100">
+        <h4 class="font-bold text-lg text-red-600">2023</h4>
+        <p>Over 5,000 donors registered & 24/7 emergency system implemented.</p>
+      </div>
+      <div class="animate-fade-up delay-200">
+        <h4 class="font-bold text-lg text-red-600">2024</h4>
+        <p>Partnered with hospitals across 10+ states. Impact: 10,000+ lives touched.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Team -->
+  <section class="bg-gray-100 py-16 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-12 text-gray-800 animate-fade-up">Meet Our Team</h2>
+      <div class="grid md:grid-cols-3 gap-10">
+        <div class="animate-fade-up delay-100">
+          <img src="./assets/founder.jpg" class="w-32 h-32 mx-auto rounded-full shadow-md mb-4" alt="Founder">
+          <h3 class="text-xl font-semibold text-red-600">V Vigneshwaran</h3>
+          <p class="text-gray-600 text-sm">Founder & Developer</p>
+        </div>
+        <div class="animate-fade-up delay-200">
+          <img src="https://images.moneycontrol.com/static-mcnews/2024/05/20240518041007_MixCollage-18-May-2024-09-37-AM-5657.jpg?impolicy=website&width=770&height=431" class="w-32 h-32 mx-auto rounded-full shadow-md mb-4" alt="Team Member">
+          <h3 class="text-xl font-semibold text-red-600">sundar pichai</h3>
+          <p class="text-gray-600 text-sm">Donor Coordination</p>
+        </div>
+        <div class="animate-fade-up delay-300">
+          <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRs80wcNFYC-cDoRbj54Bg1KtvTx_WPXyQodNfddw7B-fe9kUHyYDX0ZHmjWZLmdPAgoeCH72hBbtGa44Uy4dBn7NuAl19jbYMaaLbW20X5" class="w-32 h-32 mx-auto rounded-full shadow-md mb-4" alt="Team Member">
+          <h3 class="text-xl font-semibold text-red-600">elon musk</h3>
+          <p class="text-gray-600 text-sm">Medical Consultant</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-16 px-6 animate-fade-up delay-400">
+    <h2 class="section-title mb-6">How It Works</h2>
+    <ol class="space-y-4 max-w-3xl mx-auto list-decimal pl-5 text-gray-700 text-lg">
+     <ol class="space-y-4 max-w-3xl mx-auto list-none text-gray-700 text-lg">
+  <li class="flex items-start gap-3">
+    <i class="fas fa-edit text-red-600 mt-1"></i>
+    Submit a request or donor form
+  </li>
+  <li class="flex items-start gap-3">
+    <i class="fas fa-map-marker-alt text-red-600 mt-1"></i>
+    Smart‑match based on location & blood type
+  </li>
+  <li class="flex items-start gap-3">
+    <i class="fas fa-bell text-red-600 mt-1"></i>
+    Verified donor gets notified instantly
+  </li>
+  <li class="flex items-start gap-3">
+    <i class="fas fa-mobile-alt text-red-600 mt-1"></i>
+    Mobile coordination until fulfillment
+  </li>
+</ol>
+
+    </ol>
+  </section>
+
+  <!-- Features -->
+  <section class="bg-white py-16 px-6 animate-fade-up delay-600">
+    <h2 class="section-title mb-6">Platform Features</h2>
+    <ul class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto text-gray-800 text-lg">
+      <li class="flex items-center gap-3"><i class="fas fa-mobile-alt text-2xl text-red-600"></i> Real‑time mobile alerts</li>
+      <li class="flex items-center gap-3"><i class="fas fa-user-check text-2xl text-green-600"></i> Verified donor profiles</li>
+      <li class="flex items-center gap-3"><i class="fas fa-globe text-2xl text-blue-600"></i> Nationwide coverage</li>
+      <li class="flex items-center gap-3"><i class="fas fa-chart-line text-2xl text-indigo-600"></i> Donation tracking</li>
+      <li class="flex items-center gap-3"><i class="fas fa-headset text-2xl text-purple-600"></i> 24×7 support</li>
+      <li class="flex items-center gap-3"><i class="fas fa-lock text-2xl text-gray-600"></i> Secure & private data</li>
+    </ul>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-white py-16 px-6">
+    <h2 class="section-title">Voices of Impact</h2>
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+      <div class="bg-red-50 p-6 rounded-xl shadow animate-fade-up">
+        <p class="text-gray-800">“Thanks to VTrack, we found a rare blood group donor in minutes during an emergency!”</p>
+        <p class="mt-4 text-sm text-gray-600 font-semibold">— Riya Sharma, Chennai</p>
+      </div>
+      <div class="bg-red-50 p-6 rounded-xl shadow animate-fade-up delay-100">
+        <p class="text-gray-800">“As a donor, I finally feel like I’m making an actual difference. Great system.”</p>
+        <p class="mt-4 text-sm text-gray-600 font-semibold">— Arjun Rao, Coimbatore</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-red-600 text-white text-center py-20">
+    <h2 class="text-3xl font-bold animate-fade-up">Be the Lifeline Someone Needs</h2>
+    <p class="mb-6 mt-2 animate-fade-up delay-100">Join us today and help build a stronger, healthier tomorrow.</p>
+    <a href="bform.html" class="bg-white text-red-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 animate-fade-up delay-200">Become a Donor</a>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-white py-16 px-6 animate-fade-up delay-800">
+    <h2 class="section-title mb-6">FAQ</h2>
+    <div class="max-w-3xl mx-auto space-y-4 text-gray-800 text-base">
+      <details class="bg-gray-100 p-4 rounded-lg">
+        <summary class="cursor-pointer font-semibold text-red-600">Is registration free?</summary>
+        <p class="mt-2 text-gray-700">Yes — all our services are completely free.</p>
+      </details>
+      <details class="bg-gray-100 p-4 rounded-lg">
+        <summary class="cursor-pointer font-semibold text-red-600">How is a donor verified?</summary>
+        <p class="mt-2 text-gray-700">We perform phone verification and identity checks before approval.</p>
+      </details>
+      <details class="bg-gray-100 p-4 rounded-lg">
+        <summary class="cursor-pointer font-semibold text-red-600">How fast can a match occur?</summary>
+        <p class="mt-2 text-gray-700">Usually within minutes, depending on donor availability and urgency.</p>
+      </details>
+    </div>
+  </section>
+
+ <footer class="bg-gradient-to-r from-red-700 via-red-800 to-red-900 text-white mt-6 shadow-inner">
+  
+  <!-- Desktop Only Footer Content -->
+  <div class="hidden md:block">
+    <div class="max-w-6xl mx-auto px-4 py-4 grid grid-cols-3 gap-4 text-sm">
+      
+      <!-- Brand -->
+      <div class="space-y-1">
+        <h1 class="text-xl font-bold text-yellow-300">VTrack</h1>
+        <p class="text-red-100 text-xs">Your trusted blood donation companion. Save lives, one drop at a time.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h2 class="font-semibold text-base mb-2 text-white">Quick Links</h2>
+        <ul class="space-y-1 text-sm">
+          <li><a href="index.html" class="hover:text-yellow-300">Home</a></li>
+          <li><a href="bform.html" class="hover:text-yellow-300">Donate / Request</a></li>
+          <li><a href="about.html" class="hover:text-yellow-300">About Us</a></li>
+          <li><a href="contact.html" class="hover:text-yellow-300">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Social & Contact -->
+      <div class="space-y-1">
+        <h2 class="font-semibold text-base text-white">Follow Us</h2>
+        <div class="flex space-x-3 text-lg">
+          <a href="#" class="hover:text-blue-300"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-pink-400"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-cyan-400"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-red-400"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p class="text-xs text-red-200 mt-1">vtrack.blooddonate@gmail.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright: Always visible -->
+  <div class="text-center text-xs text-red-200 border-t border-red-600 py-2 px-4">
+    &copy; 2024 <span class="text-yellow-200 font-semibold">VTrack</span>. Designed by <span class="text-yellow-200 font-semibold">V Vigneshwaran</span>.
+  </div>
+</footer>
+
+  <!-- Mobile Menu Script -->
+  <script>
+   const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuIcon = document.getElementById("menu-icon");
+
+    menuToggle.addEventListener("click", (e) => {
+      mobileMenu.classList.toggle("hidden");
+      mobileMenu.classList.toggle("show");
+      menuIcon.classList.toggle("fa-bars");
+      menuIcon.classList.toggle("fa-times");
+      e.stopPropagation();
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        if (!mobileMenu.classList.contains("hidden")) {
+          mobileMenu.classList.add("hidden");
+          mobileMenu.classList.remove("show");
+          menuIcon.classList.add("fa-bars");
+          menuIcon.classList.remove("fa-times");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
